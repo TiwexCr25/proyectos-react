@@ -41,9 +41,7 @@ export function GameArea ({ onStart, size, difficulty }) {
     }
   }, [start])
 
-  console.log('Render:', dir)
-  function tick (key) {
-    console.log('Tick:', dir)
+  const tick = (key) => {
     setSnake(prev => {
       const head = prev[prev.length - 1]
 
