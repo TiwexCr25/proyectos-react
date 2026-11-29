@@ -4,11 +4,12 @@ import { Board } from './Board'
 export function GameArea ({ onStart, size, difficulty }) {
   const tickInterval = useRef(null)
   const [snake, setSnake] = useState([
-    { x: 0, y: 0 },
-    { x: 1, y: 0 },
-    { x: 2, y: 0 },
-    { x: 3, y: 0 }
+    { x: 2, y: 2 },
+    { x: 3, y: 2 },
+    { x: 4, y: 2 },
+    { x: 5, y: 2 }
   ])
+  const [food, setFood] = useState(() => generateFood())
   const [start, setStart] = useState(false)
   const dir = useRef({ x: 1, y: 0 })
 
@@ -54,11 +55,34 @@ export function GameArea ({ onStart, size, difficulty }) {
     })
   }
 
+  useEffect(() => { checkIsOnFood() }, [snake])
+
+  function checkIsOnFood () {
+    const headIndex = snake.length - 1
+    if (snake[headIndex].x === food.x && snake[headIndex].y === food.y) setFood(generateFood())
+  }
+
+  function generateFood () {
+    let newFood
+
+    do {
+      newFood = {
+        x: Math.floor(Math.random() * size),
+        y: Math.floor(Math.random() * size)
+      }
+    } while (snake.some(segment =>
+      segment.x === newFood.x &&
+      segment.y === newFood.y
+    )
+    )
+    return newFood
+  }
+
   return (
     <div className='game-container-play'>
       <p>prueba</p>
       <button onClick={onStart}>Regresar</button>
-      <Board size={size} snake={snake} />
+      <Board size={size} snake={snake} food={food} />
     </div>
   )
 }

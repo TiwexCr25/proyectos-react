@@ -5,7 +5,7 @@ const cellType = {
   food: '🟧'
 }
 
-export function Board ({ size, snake }) {
+export function Board ({ size, snake, food }) {
   const snakeMap = new Map(
     snake.map((part, index) => [
       `${part.x},${part.y}`,
@@ -17,7 +17,9 @@ export function Board ({ size, snake }) {
     Array.from({ length: size }, (_, x) => ({
       x,
       y,
-      type: snakeMap.get(`${x},${y}`) || 'empty'
+      type: snakeMap.get(`${x},${y}`) || (
+        food.x === x && food.y === y ? 'food' : 'empty'
+      )
     }))
   )
 
