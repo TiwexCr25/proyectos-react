@@ -9,10 +9,12 @@ export function GameArea ({ onStart, size, difficulty }) {
     { x: 2, y: 0 },
     { x: 3, y: 0 }
   ])
+  const [start, setStart] = useState(false)
   const dir = useRef({ x: 1, y: 0 })
 
   useEffect(() => {
     const onKey = (e) => {
+      setStart(true)
       switch (e.key) {
         case 'a':
           dir.current = { x: -1, y: 0 }
@@ -31,13 +33,13 @@ export function GameArea ({ onStart, size, difficulty }) {
 
     window.addEventListener('keydown', onKey)
 
-    tickInterval.current = setInterval(tick, 500)
+    if (start) tickInterval.current = setInterval(tick, 500)
 
     return () => {
       window.removeEventListener('keydown', onKey)
       clearInterval(tickInterval.current)
     }
-  }, [])
+  }, [start])
 
   console.log('Render:', dir)
   function tick (key) {
