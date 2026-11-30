@@ -25,6 +25,7 @@ export function GameArea ({ onStart, size, difficulty }) {
     { x: 4, y: 2 },
     { x: 5, y: 2 }
   ])
+  const [score, setScore] = useState(0)
   const [food, setFood] = useState(() => generateFood())
   const [start, setStart] = useState(false)
   const isGrowing = useRef(false)
@@ -70,6 +71,10 @@ export function GameArea ({ onStart, size, difficulty }) {
         x: head.x + dir.current.x,
         y: head.y + dir.current.y
       }
+      if (newHead.x >= size) newHead.x = 0
+      if (newHead.y >= size) newHead.y = 0
+      if (newHead.x < 0) newHead.x = size - 1
+      if (newHead.y < 0) newHead.y = size - 1
 
       return shouldGrow
         ? [...prev, newHead]
@@ -77,15 +82,21 @@ export function GameArea ({ onStart, size, difficulty }) {
     })
   }
 
-  useEffect(() => { checkIsOnFood() }, [snake])
+  useEffect(() => { checkIsOnFood(); checkIsOnBody() }, [snake])
 
   function checkIsOnFood () {
     const headIndex = snake.length - 1
     if (snake[headIndex].x === food.x && snake[headIndex].y === food.y) growSnake()
   }
 
+  function checkIsOnBody () {
+    const head = snake[snake.length - 1]
+    if (snake.slice(0, -1).some(part => part.x === head.x && part.y === head.y)) console.log('chocaste')
+  }
+
   function growSnake () {
     setFood(generateFood())
+    setScore(score => score + 1)
     isGrowing.current = true
   }
 
@@ -107,8 +118,8 @@ export function GameArea ({ onStart, size, difficulty }) {
 
   return (
     <div className='game-container-play'>
-      <p>prueba</p>
       <button onClick={onStart}>Regresar</button>
+      <p>Record: <span>{score}</span></p>
       <Board size={size} snake={snake} food={food} />
     </div>
   )
