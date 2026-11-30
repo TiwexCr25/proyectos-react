@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Board } from './Board'
+import Modal from '../../../shared/components/Modal.jsx'
 
 export function GameArea ({ onStart, size, difficulty }) {
   const tickInterval = useRef(null)
@@ -30,6 +31,7 @@ export function GameArea ({ onStart, size, difficulty }) {
   const [start, setStart] = useState(false)
   const isGrowing = useRef(false)
   const dir = useRef({ x: 1, y: 0 })
+  const [showModal, setShowModal] = useState(false)
 
   useEffect(() => {
     const onKey = (e) => {
@@ -91,7 +93,7 @@ export function GameArea ({ onStart, size, difficulty }) {
 
   function checkIsOnBody () {
     const head = snake[snake.length - 1]
-    if (snake.slice(0, -1).some(part => part.x === head.x && part.y === head.y)) console.log('chocaste')
+    if (snake.slice(0, -1).some(part => part.x === head.x && part.y === head.y)) setShowModal(true)
   }
 
   function growSnake () {
@@ -117,10 +119,17 @@ export function GameArea ({ onStart, size, difficulty }) {
   }
 
   return (
-    <div className='game-container-play'>
-      <button onClick={onStart}>Regresar</button>
-      <p>Record: <span>{score}</span></p>
-      <Board size={size} snake={snake} food={food} />
-    </div>
+    <>
+      <div className='game-container-play'>
+        <button onClick={onStart}>Regresar</button>
+        <p>Record: {score}</p>
+        <Board size={size} snake={snake} food={food} />
+      </div>
+      <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
+        <h2>Chocaste!</h2>
+        <p>Puntaje: {score}</p>
+        <button onClick={() => setShowModal(false)}>Cerrar</button>
+      </Modal>
+    </>
   )
 }
