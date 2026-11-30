@@ -3,6 +3,22 @@ import { Board } from './Board'
 
 export function GameArea ({ onStart, size, difficulty }) {
   const tickInterval = useRef(null)
+  const tickDifficulty = () => {
+    switch (difficulty) {
+      case 'veryEasy':
+        return 500
+      case 'easy':
+        return 250
+      case 'normal':
+        return 150
+      case 'hard':
+        return 100
+      case 'veryHard':
+        return 50
+      default:
+        return 150
+    }
+  }
   const [snake, setSnake] = useState([
     { x: 2, y: 2 },
     { x: 3, y: 2 },
@@ -35,13 +51,13 @@ export function GameArea ({ onStart, size, difficulty }) {
 
     window.addEventListener('keydown', onKey)
 
-    if (start) tickInterval.current = setInterval(tick, 100)
+    if (start) tickInterval.current = setInterval(tick, tickDifficulty())
 
     return () => {
       window.removeEventListener('keydown', onKey)
       clearInterval(tickInterval.current)
     }
-  }, [start])
+  }, [start, difficulty])
 
   const tick = () => {
     const shouldGrow = isGrowing.current
@@ -62,7 +78,6 @@ export function GameArea ({ onStart, size, difficulty }) {
   }
 
   useEffect(() => { checkIsOnFood() }, [snake])
-  useEffect(() => { console.log(isGrowing) }, [isGrowing])
 
   function checkIsOnFood () {
     const headIndex = snake.length - 1

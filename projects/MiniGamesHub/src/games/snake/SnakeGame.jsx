@@ -6,13 +6,14 @@ import './styles/SnakeGame.css'
 function SnakeGame () {
   const [start, setStart] = useState(false)
   const [configSize, setConfigSize] = useState(8)
+  const [configDifficulty, setConfigDifficulty] = useState('normal')
 
   return (
     <>
       {
       start
-        ? <GameArea onStart={() => setStart(false)} size={configSize} />
-        : <Settings onStart={() => setStart(true)} onSize={setConfigSize} />
+        ? <GameArea onStart={() => setStart(false)} size={configSize} difficulty={configDifficulty} />
+        : <Settings onStart={() => setStart(true)} onSize={setConfigSize} onDifficulty={setConfigDifficulty} difficulty={configDifficulty} />
       }
     </>
   )

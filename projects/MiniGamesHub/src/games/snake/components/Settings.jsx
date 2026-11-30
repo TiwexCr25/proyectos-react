@@ -1,4 +1,9 @@
-export function Settings ({ onStart, onSize }) {
+export function Settings ({
+  onStart,
+  onSize,
+  onDifficulty,
+  difficulty
+}) {
   return (
     <div className='game-container-settings'>
       <h1>Snake Game</h1>
@@ -13,12 +18,12 @@ export function Settings ({ onStart, onSize }) {
       </div>
       <div className='form-row'>
         <label htmlFor='map-size'>Dificultad: </label>
-        <select id='map-size'>
-          <option value='1'>Muy Facil</option>
-          <option value='2'>Facil</option>
-          <option value='3'>Normal</option>
-          <option value='4'>Dificil</option>
-          <option value='5'>Muy Dificil</option>
+        <select id='difficulty' value={difficulty} onChange={(e) => onDifficulty(e.target.value)}>
+          <option value='veryEasy'>Muy Facil</option>
+          <option value='easy'>Facil</option>
+          <option value='normal'>Normal</option>
+          <option value='hard'>Dificil</option>
+          <option value='veryHard'>Muy Dificil</option>
         </select>
       </div>
       <button onClick={onStart}>Jugar</button>
