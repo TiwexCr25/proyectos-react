@@ -1,16 +1,24 @@
-# React + Vite
+# Deep Dig — Aventura minera
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Juego 2D de exploración y minería en una cuadrícula vertical infinita. Excava
+bloques con distinta dureza, reúne tierra, roca, cobre, cristal y oro, y mejora
+tu pico y detector para llegar más profundo.
 
-Currently, two official plugins are available:
+## Controles
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **W, A, S, D** o las flechas: moverse.
+- **Espacio**: romper el bloque hacia el que mira el minero.
+- **Clic**: romper un bloque vecino.
+- **Mejoras**: compra un pico más potente y un detector de minerales.
+- **SFX**: activa o silencia los sonidos sintetizados del juego.
+- **Reiniciar**: comenzar una expedición nueva.
 
-## React Compiler
+La cámara permanece quieta hasta que te acercas a los bordes del campo. Los
+bloques más duros necesitan varios golpes; sus grietas y barra de daño muestran
+el progreso. Al pasar el puntero sobre un bloque lejano, la selección roja indica
+que todavía está fuera de alcance.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Desarrollo
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Desde esta carpeta, ejecuta `npm run dev` para iniciar el servidor local.
+`npm run build` genera la versión de producción y `npm run lint` revisa el código.

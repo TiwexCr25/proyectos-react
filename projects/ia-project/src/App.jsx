@@ -1,121 +1,107 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useCallback, useState } from 'react'
+import ControlsPanel from './components/ControlsPanel.jsx'
+import InventoryPanel from './components/InventoryPanel.jsx'
+import MineBoard from './components/MineBoard.jsx'
+import UpgradeMenu from './components/UpgradeMenu.jsx'
+import { useMineGame } from './hooks/useMineGame.js'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [upgradesOpen, setUpgradesOpen] = useState(false)
+  const game = useMineGame({ paused: upgradesOpen })
+  const playUiSound = game.playUiSound
+
+  function openUpgrades() {
+    game.playUiSound()
+    setUpgradesOpen(true)
+  }
+
+  const closeUpgrades = useCallback(() => {
+    playUiSound()
+    setUpgradesOpen(false)
+  }, [playUiSound])
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="game-shell">
+      <header className="topbar">
+        <a className="brand" href="#home" aria-label="Deep Dig, inicio">
+          <span className="brand-icon" aria-hidden="true">⛏</span>
+          <span>DEEP<span className="brand-accent">DIG</span></span>
+        </a>
+        <div className="topbar-status">
+          <span className="status-dot" />
+          <span>MINA INFINITA</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+        <div className="topbar-actions">
+          <button
+            aria-label={game.soundEnabled ? 'Silenciar sonidos' : 'Activar sonidos'}
+            aria-pressed={game.soundEnabled}
+            className={`sound-button${game.soundEnabled ? '' : ' sound-muted'}`}
+            onClick={game.toggleSound}
+            type="button"
+          >
+            <span aria-hidden="true">{game.soundEnabled ? '♫' : '♪'}</span>
+            <span className="sound-label">SFX</span>
+          </button>
+          <button className="upgrades-button" onClick={openUpgrades} type="button">
+            <span aria-hidden="true">✦</span> Mejoras
+          </button>
+          <button aria-label="Reiniciar partida" className="reset-button" onClick={game.resetGame} type="button">
+            <span aria-hidden="true">↻</span>
+            <span className="reset-label">Reiniciar</span>
+          </button>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+      </header>
+
+      <section className="game-content" id="home">
+        <div className="intro">
+          <div className="eyebrow"><span /> EXPLORACIÓN SIN LÍMITES <span className="eyebrow-line" /></div>
+          <div className="intro-row">
+            <div>
+              <h1>La mina <span>te espera.</span></h1>
+              <p>Excava profundo. Descubre lo que duerme bajo tierra.</p>
+            </div>
+            <div className="depth-card">
+              <span className="depth-icon" aria-hidden="true">↓</span>
+              <div><small>PROFUNDIDAD</small><strong>{game.depth} <i>m</i></strong></div>
+            </div>
+          </div>
+        </div>
+
+        <MineBoard
+          blocksMined={game.blocksMined}
+          cameraX={game.cameraX}
+          cameraY={game.cameraY}
+          damagedBlocks={game.damagedBlocks}
+          destroyedBlocks={game.destroyedBlocks}
+          feedback={game.feedback}
+          onMine={game.mineAt}
+          onSelectCell={game.selectCell}
+          player={game.player}
+          selectedCell={game.selectedCell}
+          upgrades={game.upgrades}
+        />
+
+        <section className="lower-grid">
+          <InventoryPanel resources={game.resources} />
+          <ControlsPanel />
+        </section>
+
+        <footer className="game-footer">
+          <span>DEEP DIG <i>·</i> UNA AVENTURA BAJO TIERRA</span>
+          <span>MINA CON CUIDADO <b>♥</b></span>
+        </footer>
       </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      {upgradesOpen && (
+        <UpgradeMenu
+          levels={game.upgrades}
+          onBuy={game.purchaseUpgrade}
+          onClose={closeUpgrades}
+          resources={game.resources}
+        />
+      )}
+    </main>
   )
 }
 
