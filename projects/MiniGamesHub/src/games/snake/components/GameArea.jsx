@@ -93,7 +93,10 @@ export function GameArea ({ onStart, size, difficulty }) {
 
   function checkIsOnBody () {
     const head = snake[snake.length - 1]
-    if (snake.slice(0, -1).some(part => part.x === head.x && part.y === head.y)) setShowModal(true)
+    if (snake.slice(0, -1).some(part => part.x === head.x && part.y === head.y)) {
+      setShowModal(true)
+      clearInterval(tickInterval.current)
+    }
   }
 
   function growSnake () {
@@ -118,6 +121,20 @@ export function GameArea ({ onStart, size, difficulty }) {
     return newFood
   }
 
+  function resetGame () {
+    setSnake([
+      { x: 2, y: 2 },
+      { x: 3, y: 2 },
+      { x: 4, y: 2 },
+      { x: 5, y: 2 }
+    ])
+    setStart(false)
+    setScore(0)
+    setShowModal(false)
+    dir.current = { x: 1, y: 0 }
+    isGrowing.current = false
+  }
+
   return (
     <>
       <div className='game-container-play'>
@@ -128,7 +145,7 @@ export function GameArea ({ onStart, size, difficulty }) {
       <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
         <h2>Chocaste!</h2>
         <p>Puntaje: {score}</p>
-        <button onClick={() => setShowModal(false)}>Cerrar</button>
+        <button onClick={() => resetGame()}>Reiniciar</button>
       </Modal>
     </>
   )
