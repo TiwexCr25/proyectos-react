@@ -11,6 +11,7 @@ export function GameArea ({ onStart, size, difficulty }) {
   ])
   const [food, setFood] = useState(() => generateFood())
   const [start, setStart] = useState(false)
+  const isGrowing = useRef(false)
   const dir = useRef({ x: 1, y: 0 })
 
   useEffect(() => {
@@ -34,7 +35,7 @@ export function GameArea ({ onStart, size, difficulty }) {
 
     window.addEventListener('keydown', onKey)
 
-    if (start) tickInterval.current = setInterval(tick, 500)
+    if (start) tickInterval.current = setInterval(tick, 100)
 
     return () => {
       window.removeEventListener('keydown', onKey)
@@ -42,7 +43,10 @@ export function GameArea ({ onStart, size, difficulty }) {
     }
   }, [start])
 
-  const tick = (key) => {
+  const tick = () => {
+    const shouldGrow = isGrowing.current
+    isGrowing.current = false
+
     setSnake(prev => {
       const head = prev[prev.length - 1]
 
@@ -51,15 +55,23 @@ export function GameArea ({ onStart, size, difficulty }) {
         y: head.y + dir.current.y
       }
 
-      return [...prev.slice(1), newHead]
+      return shouldGrow
+        ? [...prev, newHead]
+        : [...prev.slice(1), newHead]
     })
   }
 
   useEffect(() => { checkIsOnFood() }, [snake])
+  useEffect(() => { console.log(isGrowing) }, [isGrowing])
 
   function checkIsOnFood () {
     const headIndex = snake.length - 1
-    if (snake[headIndex].x === food.x && snake[headIndex].y === food.y) setFood(generateFood())
+    if (snake[headIndex].x === food.x && snake[headIndex].y === food.y) growSnake()
+  }
+
+  function growSnake () {
+    setFood(generateFood())
+    isGrowing.current = true
   }
 
   function generateFood () {
