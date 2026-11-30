@@ -2,7 +2,9 @@ export function Settings ({
   onStart,
   onSize,
   onDifficulty,
-  difficulty
+  difficulty,
+  onFoods,
+  foods
 }) {
   return (
     <div className='game-container-settings'>
@@ -26,6 +28,11 @@ export function Settings ({
           <option value='veryHard'>Muy Dificil</option>
         </select>
       </div>
+      <p>Cantidad de comida:
+        <span>
+          <input type='number' value={foods} min='1' max='32' onChange={(e) => onFoods(e.target.value)} />
+        </span>
+      </p>
       <button onClick={onStart}>Jugar</button>
     </div>
   )

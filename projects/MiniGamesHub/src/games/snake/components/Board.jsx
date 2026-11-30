@@ -5,20 +5,21 @@ const cellType = {
   food: '🟧'
 }
 
-export function Board ({ size, snake, food }) {
+export function Board ({ size, snake, foods }) {
   const snakeMap = new Map(
     snake.map((part, index) => [
       `${part.x},${part.y}`,
       index === snake.length - 1 ? 'head' : 'body'
     ])
   )
+  const foodPositions = new Set(foods.map(({ x, y }) => `${x},${y}`))
 
   const world = Array.from({ length: size }, (_, y) =>
     Array.from({ length: size }, (_, x) => ({
       x,
       y,
       type: snakeMap.get(`${x},${y}`) || (
-        food.x === x && food.y === y ? 'food' : 'empty'
+        foodPositions.has(`${x},${y}`) ? 'food' : 'empty'
       )
     }))
   )

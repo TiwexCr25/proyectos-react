@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Board } from './Board'
 import Modal from '../../../shared/components/Modal.jsx'
 
-export function GameArea ({ onStart, size, difficulty }) {
+export function GameArea ({ onStart, size, difficulty, foodsCount }) {
   const tickInterval = useRef(null)
   const tickDifficulty = () => {
     switch (difficulty) {
@@ -26,8 +26,48 @@ export function GameArea ({ onStart, size, difficulty }) {
     { x: 4, y: 2 },
     { x: 5, y: 2 }
   ])
+
+  function generateFood (existingFoods = [], snakeSegments = snake) {
+    const boardSize = Number(size)
+    if (!Number.isInteger(boardSize) || boardSize <= 0) return null
+
+    const occupiedPositions = new Set(
+      [...snakeSegments, ...existingFoods].map(({ x, y }) => `${x},${y}`)
+    )
+    if (occupiedPositions.size >= boardSize * boardSize) return null
+
+    let newFood
+
+    do {
+      newFood = {
+        x: Math.floor(Math.random() * boardSize),
+        y: Math.floor(Math.random() * boardSize)
+      }
+    } while (occupiedPositions.has(`${newFood.x},${newFood.y}`))
+
+    return newFood
+  }
+
+  function generaAllFoods (snakeSegments = snake) {
+    const requestedCount = Number(foodsCount)
+    const count = Number.isFinite(requestedCount)
+      ? Math.max(0, Math.floor(requestedCount))
+      : 0
+    const boardSize = Number(size)
+    const availableCount = Math.max(0, boardSize * boardSize - snakeSegments.length)
+    const initialFoods = []
+
+    while (initialFoods.length < Math.min(count, availableCount)) {
+      const newFood = generateFood(initialFoods, snakeSegments)
+      if (!newFood) break
+      initialFoods.push(newFood)
+    }
+
+    return initialFoods
+  }
+
   const [score, setScore] = useState(0)
-  const [food, setFood] = useState(() => generateFood())
+  const [foods, setFoods] = useState(() => generaAllFoods())
   const [start, setStart] = useState(false)
   const isGrowing = useRef(false)
   const dir = useRef({ x: 1, y: 0 })
@@ -84,11 +124,14 @@ export function GameArea ({ onStart, size, difficulty }) {
     })
   }
 
-  useEffect(() => { checkIsOnFood(); checkIsOnBody() }, [snake])
+  useEffect(() => { checkIsInAnyFood(); checkIsOnBody() }, [snake, foods])
 
-  function checkIsOnFood () {
-    const headIndex = snake.length - 1
-    if (snake[headIndex].x === food.x && snake[headIndex].y === food.y) growSnake()
+  function checkIsInAnyFood () {
+    const head = snake[snake.length - 1]
+    const eatenFoodIndex = foods.findIndex(
+      food => food.x === head.x && food.y === head.y
+    )
+    if (eatenFoodIndex !== -1) growSnake(eatenFoodIndex)
   }
 
   function checkIsOnBody () {
@@ -99,35 +142,24 @@ export function GameArea ({ onStart, size, difficulty }) {
     }
   }
 
-  function growSnake () {
-    setFood(generateFood())
-    setScore(score => score + 1)
+  function growSnake (eatenFoodIndex) {
+    const remainingFoods = foods.filter((_, index) => index !== eatenFoodIndex)
+    const newFood = generateFood(remainingFoods)
+
+    setFoods(newFood ? [...remainingFoods, newFood] : remainingFoods)
+    setScore(currentScore => currentScore + 1)
     isGrowing.current = true
   }
 
-  function generateFood () {
-    let newFood
-
-    do {
-      newFood = {
-        x: Math.floor(Math.random() * size),
-        y: Math.floor(Math.random() * size)
-      }
-    } while (snake.some(segment =>
-      segment.x === newFood.x &&
-      segment.y === newFood.y
-    )
-    )
-    return newFood
-  }
-
   function resetGame () {
-    setSnake([
+    const initialSnake = [
       { x: 2, y: 2 },
       { x: 3, y: 2 },
       { x: 4, y: 2 },
       { x: 5, y: 2 }
-    ])
+    ]
+    setSnake(initialSnake)
+    setFoods(generaAllFoods(initialSnake))
     setStart(false)
     setScore(0)
     setShowModal(false)
@@ -140,7 +172,7 @@ export function GameArea ({ onStart, size, difficulty }) {
       <div className='game-container-play'>
         <button onClick={onStart}>Regresar</button>
         <p>Record: {score}</p>
-        <Board size={size} snake={snake} food={food} />
+        <Board size={size} snake={snake} foods={foods} />
       </div>
       <Modal isOpen={showModal} onClose={() => setShowModal(false)}>
         <h2>Chocaste!</h2>
