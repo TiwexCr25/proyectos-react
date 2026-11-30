@@ -1,8 +1,12 @@
 const SOUND_NOTES = {
   move: [[220, 0.045, 'triangle', 0]],
   bump: [[105, 0.09, 'square', 0]],
+  jump: [[260, 0.09, 'triangle', 0], [390, 0.12, 'sine', 0.04]],
+  fall: [[145, 0.12, 'triangle', 0]],
+  land: [[115, 0.07, 'square', 0]],
   hit: [[185, 0.07, 'square', 0]],
   break: [[330, 0.08, 'triangle', 0], [494, 0.12, 'sine', 0.055]],
+  surface: [[440, 0.1, 'triangle', 0], [587, 0.12, 'sine', 0.08]],
   upgrade: [[440, 0.1, 'triangle', 0], [587, 0.12, 'triangle', 0.08], [740, 0.16, 'sine', 0.16]],
   denied: [[180, 0.08, 'sawtooth', 0], [130, 0.11, 'sawtooth', 0.08]],
   ui: [[390, 0.055, 'sine', 0]],

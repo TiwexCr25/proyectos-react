@@ -43,6 +43,15 @@ function App() {
             <span aria-hidden="true">{game.soundEnabled ? '♫' : '♪'}</span>
             <span className="sound-label">SFX</span>
           </button>
+          <button
+            aria-label="Subir al pasto y reiniciar la mina conservando recursos"
+            className="surface-button"
+            onClick={game.returnToSurface}
+            type="button"
+          >
+            <span aria-hidden="true">↟</span>
+            <span className="surface-label">Subir al pasto</span>
+          </button>
           <button className="upgrades-button" onClick={openUpgrades} type="button">
             <span aria-hidden="true">✦</span> Mejoras
           </button>
@@ -75,8 +84,10 @@ function App() {
           damagedBlocks={game.damagedBlocks}
           destroyedBlocks={game.destroyedBlocks}
           feedback={game.feedback}
-          onMine={game.mineAt}
+          onStartMining={game.startMining}
+          onStopMining={game.stopMining}
           onSelectCell={game.selectCell}
+          particles={game.particles}
           player={game.player}
           selectedCell={game.selectedCell}
           upgrades={game.upgrades}

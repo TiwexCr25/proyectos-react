@@ -57,7 +57,7 @@ export default function UpgradeMenu({ resources, levels, onBuy, onClose }) {
             return (
               <article className="upgrade-card" key={name}>
                 <div className={`upgrade-icon upgrade-icon-${name}`} aria-hidden="true">
-                  {name === 'pickaxe' ? '⛏' : '⌕'}
+                  {name === 'pickaxe' ? '⛏' : name === 'detector' ? '⌕' : '↯'}
                 </div>
                 <div className="upgrade-details">
                   <div className="upgrade-title-row">

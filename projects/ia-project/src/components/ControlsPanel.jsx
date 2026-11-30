@@ -12,8 +12,12 @@ export default function ControlsPanel() {
         <span className="control-description"><strong>Moverse</strong><small>La cámara te sigue al acercarte al borde</small></span>
       </div>
       <div className="control-row control-row-mine">
+        <kbd className="mouse-key">CLICK IZQ.</kbd>
+        <span className="control-description"><strong>Minar</strong><small>Mantén pulsado; golpea cada 0,5 s</small></span>
+      </div>
+      <div className="control-row control-row-mine">
         <kbd className="space-key">ESPACIO</kbd>
-        <span className="control-description"><strong>Romper bloque</strong><small>Pulsa varias veces según su dureza</small></span>
+        <span className="control-description"><strong>Saltar</strong><small>Solo si tienes espacio sobre ti</small></span>
       </div>
     </section>
   )

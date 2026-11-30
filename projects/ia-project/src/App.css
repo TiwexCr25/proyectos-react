@@ -90,7 +90,8 @@ a:focus-visible {
 }
 
 .sound-button,
-.upgrades-button {
+.upgrades-button,
+.surface-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -107,13 +108,15 @@ a:focus-visible {
 }
 
 .sound-button > span:first-child,
-.upgrades-button > span:first-child {
+.upgrades-button > span:first-child,
+.surface-button > span:first-child {
   color: #d3ef75;
   font-size: 15px;
 }
 
 .sound-button:hover,
-.upgrades-button:hover {
+.upgrades-button:hover,
+.surface-button:hover {
   border-color: rgba(211, 239, 117, 0.45);
   color: #e8f4c9;
   background: rgba(211, 239, 117, 0.06);
@@ -130,6 +133,15 @@ a:focus-visible {
 .upgrades-button {
   border-color: rgba(211, 239, 117, 0.25);
   color: #d4e69d;
+}
+
+.surface-button {
+  border-color: rgba(145, 190, 133, 0.25);
+  color: #b7d0ac;
+}
+
+.surface-button > span:first-child {
+  color: #a9d68e;
 }
 
 .status-dot,
@@ -789,6 +801,12 @@ kbd {
   font-size: 8px;
 }
 
+.mouse-key {
+  min-width: 63px;
+  color: #d0deae;
+  font-size: 7px;
+}
+
 .game-footer {
   display: flex;
   justify-content: space-between;
@@ -826,13 +844,18 @@ kbd {
   }
 
   .sound-button,
-  .upgrades-button {
+  .upgrades-button,
+  .surface-button {
     min-height: 31px;
     padding: 0 7px;
     font-size: 9px;
   }
 
   .sound-label {
+    display: none;
+  }
+
+  .surface-label {
     display: none;
   }
 

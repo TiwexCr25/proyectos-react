@@ -50,6 +50,15 @@ export const UPGRADES = {
       crystal: 2 + (nextLevel - 1) * 2,
     }),
   },
+  miningSpeed: {
+    label: 'Minería veloz',
+    description: 'Reduce el tiempo entre golpes mientras mantienes pulsado el ratón.',
+    maxLevel: 3,
+    cost: (nextLevel) => ({
+      stone: 4 + (nextLevel - 1) * 3,
+      copper: 2 + (nextLevel - 1),
+    }),
+  },
 }
 
 export function getUpgradeCost(name, level) {

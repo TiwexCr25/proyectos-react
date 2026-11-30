@@ -24,10 +24,12 @@ export default function MineBoard({
   damagedBlocks,
   upgrades,
   selectedCell,
+  particles,
   feedback,
   blocksMined,
   onSelectCell,
-  onMine,
+  onStartMining,
+  onStopMining,
 }) {
   const target = useMemo(() => getTarget(player, selectedCell), [player, selectedCell])
   const oreRadius = upgrades.detector * 2
@@ -88,8 +90,21 @@ export default function MineBoard({
         aria-pressed={isSelected}
         className={className}
         key={key}
-        onClick={() => onMine(x, y)}
         onFocus={() => onSelectCell({ x, y })}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.repeat) {
+            event.preventDefault()
+            onStartMining(x, y)
+          }
+        }}
+        onKeyUp={(event) => {
+          if (event.key === 'Enter') onStopMining()
+        }}
+        onMouseDown={(event) => {
+          if (event.button !== 0) return
+          event.preventDefault()
+          onStartMining(x, y)
+        }}
         onMouseEnter={() => onSelectCell({ x, y })}
         style={{ gridColumn: screenX + 1, gridRow: screenY + 1 }}
         type="button"
@@ -108,11 +123,47 @@ export default function MineBoard({
         <div className="mine-location"><span className="location-mark">⌖</span> CAVERNA DE PIEDRA <span className="location-separator">/</span> NIVEL INFINITO</div>
         <div className="mine-live"><span /> EN VIVO</div>
       </div>
-      <div className="mine-viewport" onMouseLeave={() => onSelectCell(null)}>
+      <div
+        className="mine-viewport"
+        onMouseLeave={() => {
+          onSelectCell(null)
+          onStopMining()
+        }}
+      >
         <div className="mine-world" style={{ '--columns': VIEW_COLUMNS, '--rows': VIEW_ROWS }}>
           {rows.flatMap((worldY, screenY) =>
             columns.map((worldX, screenX) => renderTile(worldX, worldY, screenX, screenY)),
           )}
+          {particles.map((particle) => {
+            if (
+              particle.x < cameraX ||
+              particle.x >= cameraX + VIEW_COLUMNS ||
+              particle.y < cameraY ||
+              particle.y >= cameraY + VIEW_ROWS
+            ) return null
+
+            return (
+              <span
+                aria-hidden="true"
+                className={`break-particles break-particles-${particle.type}`}
+                key={particle.id}
+                style={{
+                  gridColumn: particle.x - cameraX + 1,
+                  gridRow: particle.y - cameraY + 1,
+                }}
+              >
+                {Array.from({ length: 8 }, (_, index) => (
+                  <i
+                    key={index}
+                    style={{
+                      '--particle-angle': `${index * 45}deg`,
+                      '--particle-distance': `${10 + (index % 2) * 4}px`,
+                    }}
+                  />
+                ))}
+              </span>
+            )
+          })}
           {player.x >= cameraX && player.x < cameraX + VIEW_COLUMNS && player.y >= cameraY && player.y < cameraY + VIEW_ROWS && (
             <span
               className="player-sprite"

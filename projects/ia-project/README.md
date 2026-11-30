@@ -6,10 +6,12 @@ tu pico y detector para llegar más profundo.
 
 ## Controles
 
-- **W, A, S, D** o las flechas: moverse.
-- **Espacio**: romper el bloque hacia el que mira el minero.
-- **Clic**: romper un bloque vecino.
-- **Mejoras**: compra un pico más potente y un detector de minerales.
+- **W, A, S, D** o las flechas: moverse; mantener una tecla para seguir avanzando.
+- La gravedad hace caer al minero por los túneles excavados.
+- **Espacio**: saltar si hay espacio libre arriba.
+- **Clic izquierdo sostenido** sobre un bloque vecino: minarlo; golpea cada 0,5 s.
+- **Mejoras**: mejora el pico, la velocidad de minería y el detector de minerales.
+- **Subir al pasto**: vuelve a la superficie y reinicia el túnel sin perder recursos ni mejoras.
 - **SFX**: activa o silencia los sonidos sintetizados del juego.
 - **Reiniciar**: comenzar una expedición nueva.
 
