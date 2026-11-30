@@ -8,14 +8,14 @@ import {
   VIEW_COLUMNS,
   VIEW_ROWS,
   createResources,
-  getUpgradeCost,
+  getUpgradeCost
 } from '../game/constants.js'
 import { playSound } from '../game/audio.js'
 import {
   blockKey,
   getBlockAt,
   getBlockHardness,
-  getResourceForBlock,
+  getResourceForBlock
 } from '../game/world.js'
 
 const START_PLAYER = { x: Math.floor(COLUMNS / 2), y: 2, facing: 'down' }
@@ -23,7 +23,7 @@ const START_CAMERA_X = Math.floor((COLUMNS - VIEW_COLUMNS) / 2)
 const MOVEMENT_INTERVAL = 120
 const GRAVITY_INTERVAL = 240
 
-function createGameState() {
+function createGameState () {
   return {
     player: START_PLAYER,
     cameraX: START_CAMERA_X,
@@ -36,11 +36,11 @@ function createGameState() {
     selectedCell: null,
     falling: false,
     particles: [],
-    feedback: 'Explora y rompe bloques para avanzar.',
+    feedback: 'Explora y rompe bloques para avanzar.'
   }
 }
 
-function cameraForPosition(state, x, y) {
+function cameraForPosition (state, x, y) {
   const screenX = x - state.cameraX
   const screenY = y - state.cameraY
   const maxCameraX = COLUMNS - VIEW_COLUMNS
@@ -57,7 +57,7 @@ function cameraForPosition(state, x, y) {
   return { cameraX, cameraY }
 }
 
-export function useMineGame({ paused = false } = {}) {
+export function useMineGame ({ paused = false } = {}) {
   const [gameState, setGameState] = useState(createGameState)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const gameStateRef = useRef(gameState)
@@ -110,7 +110,7 @@ export function useMineGame({ paused = false } = {}) {
           ...state,
           player: { ...state.player, facing: direction.name },
           selectedCell: null,
-          feedback: `${BLOCK_INFO[nextBlock]?.label || 'Borde de la mina'}: rompe el bloque que tienes delante.`,
+          feedback: `${BLOCK_INFO[nextBlock]?.label || 'Borde de la mina'}: rompe el bloque que tienes delante.`
         }))
         sound('bump')
       }
@@ -122,7 +122,7 @@ export function useMineGame({ paused = false } = {}) {
       player: { x: nextX, y: nextY, facing: direction.name },
       ...cameraForPosition(state, nextX, nextY),
       selectedCell: null,
-      feedback: 'Sigue explorando para descubrir nuevas vetas.',
+      feedback: 'Sigue explorando para descubrir nuevas vetas.'
     }))
     sound('move')
   }, [commit, sound])
@@ -137,7 +137,7 @@ export function useMineGame({ paused = false } = {}) {
         commit((state) => ({
           ...state,
           falling: false,
-          feedback: 'Pies firmes. Sigue excavando.',
+          feedback: 'Pies firmes. Sigue excavando.'
         }))
         sound('land')
       }
@@ -150,7 +150,7 @@ export function useMineGame({ paused = false } = {}) {
       ...cameraForPosition(state, state.player.x, nextY),
       selectedCell: null,
       falling: true,
-      feedback: 'Cayendo por la mina…',
+      feedback: 'Cayendo por la mina…'
     }))
     if (!current.falling) sound('fall')
   }, [commit, sound])
@@ -163,7 +163,7 @@ export function useMineGame({ paused = false } = {}) {
     if (nextY < 0 || above !== 'air') {
       commit((state) => ({
         ...state,
-        feedback: 'No hay espacio libre para saltar.',
+        feedback: 'No hay espacio libre para saltar.'
       }))
       sound('bump')
       return false
@@ -175,7 +175,7 @@ export function useMineGame({ paused = false } = {}) {
       ...cameraForPosition(state, state.player.x, nextY),
       selectedCell: null,
       falling: false,
-      feedback: '¡Buen salto!',
+      feedback: '¡Buen salto!'
     }))
     sound('jump')
     return true
@@ -189,7 +189,7 @@ export function useMineGame({ paused = false } = {}) {
       commit((state) => ({
         ...state,
         selectedCell: { x, y },
-        feedback: 'FUERA DE ALCANCE · Acércate al bloque para minarlo.',
+        feedback: 'FUERA DE ALCANCE · Acércate al bloque para minarlo.'
       }))
       sound('denied')
       return 'out-of-range'
@@ -200,7 +200,7 @@ export function useMineGame({ paused = false } = {}) {
       commit((state) => ({
         ...state,
         selectedCell: { x, y },
-        feedback: 'No hay ningún bloque que romper ahí.',
+        feedback: 'No hay ningún bloque que romper ahí.'
       }))
       return 'empty'
     }
@@ -224,22 +224,22 @@ export function useMineGame({ paused = false } = {}) {
         player: { ...state.player, facing },
         destroyedBlocks: { ...state.destroyedBlocks, [key]: true },
         damagedBlocks: Object.fromEntries(
-          Object.entries(state.damagedBlocks).filter(([damagedKey]) => damagedKey !== key),
+          Object.entries(state.damagedBlocks).filter(([damagedKey]) => damagedKey !== key)
         ),
         resources: {
           ...state.resources,
-          [resource]: state.resources[resource] + 1,
+          [resource]: state.resources[resource] + 1
         },
         blocksMined: state.blocksMined + 1,
         particles: [...state.particles, particle],
         selectedCell: { x, y },
-        feedback: `${BLOCK_INFO[block].label}: extraído +1 ${RESOURCE_INFO[resource].label.toLowerCase()}.`,
+        feedback: `${BLOCK_INFO[block].label}: extraído +1 ${RESOURCE_INFO[resource].label.toLowerCase()}.`
       }))
       const timer = window.setTimeout(() => {
         particleTimersRef.current.delete(timer)
         commit((state) => ({
           ...state,
-          particles: state.particles.filter((item) => item.id !== particle.id),
+          particles: state.particles.filter((item) => item.id !== particle.id)
         }))
       }, 700)
       particleTimersRef.current.add(timer)
@@ -252,7 +252,7 @@ export function useMineGame({ paused = false } = {}) {
       player: { ...state.player, facing },
       damagedBlocks: { ...state.damagedBlocks, [key]: damage },
       selectedCell: { x, y },
-      feedback: `${BLOCK_INFO[block].label}: ${damage}/${hardness} de dureza.`,
+      feedback: `${BLOCK_INFO[block].label}: ${damage}/${hardness} de dureza.`
     }))
     sound('hit')
     return 'hit'
@@ -302,7 +302,7 @@ export function useMineGame({ paused = false } = {}) {
 
     const cost = getUpgradeCost(name, currentLevel)
     const canAfford = Object.entries(cost).every(
-      ([resource, amount]) => current.resources[resource] >= amount,
+      ([resource, amount]) => current.resources[resource] >= amount
     )
 
     if (!canAfford) {
@@ -321,7 +321,7 @@ export function useMineGame({ paused = false } = {}) {
         ...state,
         resources: remainingResources,
         upgrades: { ...state.upgrades, [name]: state.upgrades[name] + 1 },
-        feedback: `${upgrade.label} mejorado al nivel ${currentLevel + 1}.`,
+        feedback: `${upgrade.label} mejorado al nivel ${currentLevel + 1}.`
       }
     })
     sound('upgrade')
@@ -341,7 +341,7 @@ export function useMineGame({ paused = false } = {}) {
       falling: false,
       particles: [],
       selectedCell: null,
-      feedback,
+      feedback
     }))
   }, [clearParticleTimers, commit, stopMining])
 
@@ -355,7 +355,7 @@ export function useMineGame({ paused = false } = {}) {
     clearParticleTimers()
     commit(() => ({
       ...createGameState(),
-      feedback: 'Nueva expedición. Buena suerte, minero.',
+      feedback: 'Nueva expedición. Buena suerte, minero.'
     }))
     sound('ui')
   }, [clearParticleTimers, commit, sound, stopMining])
@@ -384,7 +384,7 @@ export function useMineGame({ paused = false } = {}) {
     }
 
     let gravityTicks = 0
-    function handleKeyDown(event) {
+    function handleKeyDown (event) {
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
       const direction = DIRECTIONS[key]
       if (direction) {
@@ -399,13 +399,13 @@ export function useMineGame({ paused = false } = {}) {
       }
     }
 
-    function handleKeyUp(event) {
+    function handleKeyUp (event) {
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
       heldKeys.delete(key)
       if (key === 'Enter') stopMining()
     }
 
-    function handleBlur() {
+    function handleBlur () {
       heldKeys.clear()
       stopMining()
     }
@@ -463,6 +463,6 @@ export function useMineGame({ paused = false } = {}) {
     returnToSurface,
     resetGame,
     toggleSound,
-    playUiSound,
+    playUiSound
   }
 }

@@ -6,12 +6,12 @@ import UpgradeMenu from './components/UpgradeMenu.jsx'
 import { useMineGame } from './hooks/useMineGame.js'
 import './App.css'
 
-function App() {
+function App () {
   const [upgradesOpen, setUpgradesOpen] = useState(false)
   const game = useMineGame({ paused: upgradesOpen })
   const playUiSound = game.playUiSound
 
-  function openUpgrades() {
+  function openUpgrades () {
     game.playUiSound()
     setUpgradesOpen(true)
   }
@@ -22,56 +22,56 @@ function App() {
   }, [playUiSound])
 
   return (
-    <main className="game-shell">
-      <header className="topbar">
-        <a className="brand" href="#home" aria-label="Deep Dig, inicio">
-          <span className="brand-icon" aria-hidden="true">⛏</span>
-          <span>DEEP<span className="brand-accent">DIG</span></span>
+    <main className='game-shell'>
+      <header className='topbar'>
+        <a className='brand' href='#home' aria-label='Deep Dig, inicio'>
+          <span className='brand-icon' aria-hidden='true'>⛏</span>
+          <span>DEEP<span className='brand-accent'>DIG</span></span>
         </a>
-        <div className="topbar-status">
-          <span className="status-dot" />
+        <div className='topbar-status'>
+          <span className='status-dot' />
           <span>MINA INFINITA</span>
         </div>
-        <div className="topbar-actions">
+        <div className='topbar-actions'>
           <button
             aria-label={game.soundEnabled ? 'Silenciar sonidos' : 'Activar sonidos'}
             aria-pressed={game.soundEnabled}
             className={`sound-button${game.soundEnabled ? '' : ' sound-muted'}`}
             onClick={game.toggleSound}
-            type="button"
+            type='button'
           >
-            <span aria-hidden="true">{game.soundEnabled ? '♫' : '♪'}</span>
-            <span className="sound-label">SFX</span>
+            <span aria-hidden='true'>{game.soundEnabled ? '♫' : '♪'}</span>
+            <span className='sound-label'>SFX</span>
           </button>
           <button
-            aria-label="Subir al pasto y reiniciar la mina conservando recursos"
-            className="surface-button"
+            aria-label='Subir al pasto y reiniciar la mina conservando recursos'
+            className='surface-button'
             onClick={game.returnToSurface}
-            type="button"
+            type='button'
           >
-            <span aria-hidden="true">↟</span>
-            <span className="surface-label">Subir al pasto</span>
+            <span aria-hidden='true'>↟</span>
+            <span className='surface-label'>Subir al pasto</span>
           </button>
-          <button className="upgrades-button" onClick={openUpgrades} type="button">
-            <span aria-hidden="true">✦</span> Mejoras
+          <button className='upgrades-button' onClick={openUpgrades} type='button'>
+            <span aria-hidden='true'>✦</span> Mejoras
           </button>
-          <button aria-label="Reiniciar partida" className="reset-button" onClick={game.resetGame} type="button">
-            <span aria-hidden="true">↻</span>
-            <span className="reset-label">Reiniciar</span>
+          <button aria-label='Reiniciar partida' className='reset-button' onClick={game.resetGame} type='button'>
+            <span aria-hidden='true'>↻</span>
+            <span className='reset-label'>Reiniciar</span>
           </button>
         </div>
       </header>
 
-      <section className="game-content" id="home">
-        <div className="intro">
-          <div className="eyebrow"><span /> EXPLORACIÓN SIN LÍMITES <span className="eyebrow-line" /></div>
-          <div className="intro-row">
+      <section className='game-content' id='home'>
+        <div className='intro'>
+          <div className='eyebrow'><span /> EXPLORACIÓN SIN LÍMITES <span className='eyebrow-line' /></div>
+          <div className='intro-row'>
             <div>
               <h1>La mina <span>te espera.</span></h1>
               <p>Excava profundo. Descubre lo que duerme bajo tierra.</p>
             </div>
-            <div className="depth-card">
-              <span className="depth-icon" aria-hidden="true">↓</span>
+            <div className='depth-card'>
+              <span className='depth-icon' aria-hidden='true'>↓</span>
               <div><small>PROFUNDIDAD</small><strong>{game.depth} <i>m</i></strong></div>
             </div>
           </div>
@@ -93,12 +93,12 @@ function App() {
           upgrades={game.upgrades}
         />
 
-        <section className="lower-grid">
+        <section className='lower-grid'>
           <InventoryPanel resources={game.resources} />
           <ControlsPanel />
         </section>
 
-        <footer className="game-footer">
+        <footer className='game-footer'>
           <span>DEEP DIG <i>·</i> UNA AVENTURA BAJO TIERRA</span>
           <span>MINA CON CUIDADO <b>♥</b></span>
         </footer>
