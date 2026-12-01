@@ -30,7 +30,20 @@ export function Settings ({
       </div>
       <p>Cantidad de comida:
         <span>
-          <input type='number' value={foods} min='1' max='32' onChange={(e) => onFoods(e.target.value)} />
+          <input
+            type='number'
+            value={foods}
+            min='1'
+            max='32'
+            step='1'
+            onChange={(e) => {
+              const value = Number(e.target.value)
+              const boundedValue = Number.isFinite(value)
+                ? Math.min(32, Math.max(1, Math.floor(value)))
+                : 1
+              onFoods(boundedValue)
+            }}
+          />
         </span>
       </p>
       <button onClick={onStart}>Jugar</button>
