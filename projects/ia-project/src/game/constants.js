@@ -11,7 +11,7 @@ export const DIRECTIONS = {
   a: { x: -1, y: 0, name: 'left' },
   ArrowLeft: { x: -1, y: 0, name: 'left' },
   d: { x: 1, y: 0, name: 'right' },
-  ArrowRight: { x: 1, y: 0, name: 'right' },
+  ArrowRight: { x: 1, y: 0, name: 'right' }
 }
 
 export const RESOURCE_INFO = {
@@ -19,7 +19,7 @@ export const RESOURCE_INFO = {
   stone: { label: 'Roca', icon: '◆', color: 'stone' },
   copper: { label: 'Cobre', icon: '✦', color: 'copper' },
   crystal: { label: 'Cristal', icon: '✧', color: 'crystal' },
-  gold: { label: 'Oro', icon: '✦', color: 'gold' },
+  gold: { label: 'Oro', icon: '✦', color: 'gold' }
 }
 
 export const BLOCK_INFO = {
@@ -28,7 +28,7 @@ export const BLOCK_INFO = {
   stone: { hardness: 3, resource: 'stone', label: 'Roca' },
   copper: { hardness: 4, resource: 'copper', label: 'Cobre' },
   gold: { hardness: 5, resource: 'gold', label: 'Oro' },
-  crystal: { hardness: 6, resource: 'crystal', label: 'Cristal' },
+  crystal: { hardness: 6, resource: 'crystal', label: 'Cristal' }
 }
 
 export const UPGRADES = {
@@ -38,8 +38,8 @@ export const UPGRADES = {
     maxLevel: 3,
     cost: (nextLevel) => ({
       stone: 4 + (nextLevel - 1) * 4,
-      copper: 2 + (nextLevel - 1) * 2,
-    }),
+      copper: 2 + (nextLevel - 1) * 2
+    })
   },
   detector: {
     label: 'Detector de vetas',
@@ -47,8 +47,8 @@ export const UPGRADES = {
     maxLevel: 3,
     cost: (nextLevel) => ({
       copper: 4 + (nextLevel - 1) * 3,
-      crystal: 2 + (nextLevel - 1) * 2,
-    }),
+      crystal: 2 + (nextLevel - 1) * 2
+    })
   },
   miningSpeed: {
     label: 'Minería veloz',
@@ -56,15 +56,15 @@ export const UPGRADES = {
     maxLevel: 3,
     cost: (nextLevel) => ({
       stone: 4 + (nextLevel - 1) * 3,
-      copper: 2 + (nextLevel - 1),
-    }),
-  },
+      copper: 2 + (nextLevel - 1)
+    })
+  }
 }
 
-export function getUpgradeCost(name, level) {
+export function getUpgradeCost (name, level) {
   return UPGRADES[name].cost(level + 1)
 }
 
-export function createResources() {
+export function createResources () {
   return Object.fromEntries(Object.keys(RESOURCE_INFO).map((resource) => [resource, 0]))
 }
