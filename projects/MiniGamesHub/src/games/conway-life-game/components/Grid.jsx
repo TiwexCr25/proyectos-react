@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Cell } from './Cell'
+import { createGrid } from '../logic/createGrid'
+import { countAliveNeighboors } from '../logic/countAliveNeighbors'
+import { getNextCellState } from '../logic/getNextCellState'
 
 export function Grid () {
-  const [grid, setGrid] = useState(Array.from(
-    { length: 30 },
-    () => Array(30).fill(false)
-  ))
+  const [grid, setGrid] = useState(createGrid(5, 5))
 
   function changeGrid (rowObj, columnObj, bool) {
     setGrid(prev => prev.map((row, rowIndex) =>
@@ -15,6 +15,7 @@ export function Grid () {
           : cell
       )
     ))
+    getNextCellState(grid, rowObj, columnObj)
   }
 
   return (
