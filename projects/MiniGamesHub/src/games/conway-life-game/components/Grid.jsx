@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { Cell } from './Cell'
 import { createGrid } from '../logic/createGrid'
-import { countAliveNeighboors } from '../logic/countAliveNeighbors'
-import { getNextCellState } from '../logic/getNextCellState'
+import { getNextGeneration } from '../logic/getNextGeneration'
 
 export function Grid () {
-  const [grid, setGrid] = useState(createGrid(5, 5))
+  const [grid, setGrid] = useState(createGrid(30, 30))
 
   function changeGrid (rowObj, columnObj, bool) {
     setGrid(prev => prev.map((row, rowIndex) =>
@@ -15,7 +14,10 @@ export function Grid () {
           : cell
       )
     ))
-    getNextCellState(grid, rowObj, columnObj)
+  }
+
+  function nextGeneration () {
+    setGrid(prev => getNextGeneration(prev))
   }
 
   return (
@@ -34,6 +36,7 @@ export function Grid () {
           </div>
         )
       }
+      <button onClick={() => nextGeneration()}>Siguiente Generacion</button>
     </>
   )
 }
