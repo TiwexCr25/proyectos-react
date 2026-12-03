@@ -1,5 +1,5 @@
 import { Grid } from './components/Grid'
-import './styles/ConwayLifeGame.css'
+import './styles/conwayLifeGame.css'
 
 function ConwayLifeGame () {
   return (
