@@ -8,6 +8,8 @@ function ConwayLifeGame () {
   const [grid, setGrid] = useState(createGrid(30, 30))
   const [generation, setGeneration] = useState(0)
   const [isRunning, setIsRunning] = useState(false)
+  const [speed, setSpeed] = useState(300)
+  const aliveCells = grid.flat().filter(Boolean).length
 
   function changeGrid (rowObj, columnObj, bool) {
     setGrid(prev => prev.map((row, rowIndex) =>
@@ -22,16 +24,13 @@ function ConwayLifeGame () {
   useEffect(() => {
     if (!isRunning) return
 
-    const intervalId = setInterval(() => {
-      setGrid(prev => getNextGeneration(prev))
-      setGeneration(prev => prev + 1)
-    }, 500)
+    const intervalId = setInterval(() => { stepSimulation() }, speed)
 
     return () => clearInterval(intervalId)
-  }, [isRunning])
+  }, [isRunning, speed])
 
   function stepSimulation () {
-    setGrid(prev => getNextGeneration(prev))
+    setGrid(prevGrid => getNextGeneration(prevGrid))
     setGeneration(prev => prev + 1)
   }
 
@@ -44,6 +43,7 @@ function ConwayLifeGame () {
   return (
     <>
       <p>Generacion: {generation}</p>
+      <p>Celular vivas: {aliveCells}</p>
       <Grid
         grid={grid}
         onChangeGrid={changeGrid}
@@ -53,6 +53,11 @@ function ConwayLifeGame () {
         {isRunning ? 'Pausar' : 'Iniciar'}
       </button>
       <button onClick={() => reset()}>Reiniciar</button>
+      <select onChange={(e) => setSpeed(Number(e.target.value))}>
+        <option value='700'>Lento (700 ms)</option>
+        <option value='300'>Normal (300 ms)</option>
+        <option value='100'>Rapido (100 ms)</option>
+      </select>
     </>
   )
 }
