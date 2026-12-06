@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "kind": "article",
+    "title": "Narrowing en la práctica",
+    "tags": ["typescript"],
+    "level": "basico",
+    "favorite": true,
+    "author": { "name": "Ana" },
+    "notes": null,
+    "readingMinutes": 8
+  },
+  {
+    "id": 2,
+    "kind": "video",
+    "title": "Genéricos sin miedo",
+    "tags": ["typescript", "genericos"],
+    "level": "intermedio",
+    "favorite": false,
+    "author": { "name": "Luis", "url": "https://example.com" },
+    "notes": "Ver dos veces",
+    "durationSeconds": 840
+  },
+  {
+    "id": 3,
+    "kind": "course",
+    "title": "React desde cero",
+    "tags": ["react"],
+    "level": "basico",
+    "favorite": false,
+    "author": { "name": "Marta" },
+    "notes": null,
+    "lessons": ["JSX", "Props", "Estado"]
+  }
+]
