@@ -1,4 +1,4 @@
-type Level = "basico" | "intermedio" | "avanzado"
+export type Level = "basico" | "intermedio" | "avanzado"
 
 interface BaseResource {
   id: number
