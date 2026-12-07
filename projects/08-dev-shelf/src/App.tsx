@@ -9,7 +9,7 @@ function App() {
     <>
     <h1>DevShelf</h1>
     {resources.map(r =>
-      <ResourceCard resource={r} />
+      <ResourceCard key={r.id} resource={r} />
     )}
     </>
   )

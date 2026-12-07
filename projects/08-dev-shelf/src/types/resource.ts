@@ -28,4 +28,9 @@ interface Course extends BaseResource {
   lessons: string[]
 }
 
-export type Resource = Article | Video | Course
+interface Podcast extends BaseResource {
+  kind: "podcast"
+  durationSeconds: number
+}
+
+export type Resource = Article | Video | Course | Podcast

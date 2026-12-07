@@ -31,5 +31,16 @@
     "author": { "name": "Marta" },
     "notes": null,
     "lessons": ["JSX", "Props", "Estado"]
+  },
+  {
+    "id": 4,
+    "kind": "podcast",
+    "title": "Un nuevo podcast",
+    "tags": ["podcast"],
+    "level": "intermedio",
+    "favorite": false,
+    "author": { "name": "Juan" },
+    "notes": null,
+    "durationSeconds": 50 
   }
 ]

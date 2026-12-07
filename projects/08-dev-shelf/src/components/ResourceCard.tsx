@@ -26,14 +26,24 @@ export function ResourceCard({resource}: ResourceCardProps) {
   function renderResource(resource: Resource) {
     switch (resource.kind) {
       case "article":
-        return <p>Minutos de lectura: {numberOf(resource)}</p>
+        return <p>Minutos de lectura: {numberOf(resource)} minutos</p>
       case "video":
-        return <p>Segundos de duracion: {numberOf(resource)}</p>
+        return <p>Segundos de duracion: {numberOf(resource)} segundos</p>
       case "course":
         return <p>Cursos: {resource.lessons.join(", ")}</p>
+      case "podcast":
+        return <p>Duración: {numberOf(resource)} segundos</p>
+      default:
+        return assertNever(resource)
     }
   }
 
+  function assertNever(value: never): never {
+    throw new Error(`Valor invalido: ${JSON.stringify(value)}`)
+  }
+
+  // console.log("con barras: ", 0 || 10)
+  // console.log("con signos: ", 0 ?? 10)
   return (
     <article>
       <h2>{resource.title}</h2>
