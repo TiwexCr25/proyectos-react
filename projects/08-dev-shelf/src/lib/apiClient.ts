@@ -17,18 +17,7 @@ export async function getJson<T>(
     }
     try {
       data = await res.json()
-      if (!guard(data)) return {
-        ok: false,
-        error: {
-          type: "validation",
-          message: "recurso invalido"
-        }
-      }
-      return {
-        ok: true,
-        data: data
-      }
-    } catch (_) {
+    } catch {
       return {
         ok: false,
         error: {
@@ -36,6 +25,17 @@ export async function getJson<T>(
           message: "Json invalido"
         }
       }
+    }
+    if (!guard(data)) return {
+      ok: false,
+      error: {
+        type: "validation",
+        message: "recurso invalido"
+      }
+    }
+    return {
+      ok: true,
+      data
     }
   } catch (error) {
     return {
