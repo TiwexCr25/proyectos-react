@@ -49,3 +49,16 @@ export async function getJson<T>(
     }
   }
 }
+
+export function groupBy<T, K extends string>(
+  items: T[],
+  key: (item: T) => K
+): Partial<Record<K, T[]>> {
+  const groups: Partial<Record<K, T[]>> = {}
+  for (const item of items) {
+    const groupName = key(item) 
+    if (groups[groupName] === undefined) groups[groupName] = []
+    groups[groupName]!.push(item)
+  }
+  return groups
+}
